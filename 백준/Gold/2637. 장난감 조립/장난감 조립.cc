@@ -12,14 +12,17 @@ using namespace std;
 #define pii pair<int, int>
 
 vector<vector<pii>> adj;
+vector<bool> calculated;
 
 void dfs(int base, vector<vector<int>>& result){
+    if(calculated[base]) return;
+    calculated[base] = true;
     if(adj[base].empty()){
         result[base][base] = 1;
         return;
     }
     for(auto [num, cnt] : adj[base]){
-        if(*max_element(result[num].begin(), result[num].end()) == 0) dfs(num, result);
+        dfs(num, result);
         for(int i = 1;i < result.size();i++){
             result[base][i] += (result[num][i] * cnt); 
         }
@@ -34,7 +37,7 @@ int main(){
     cin >> n >> m;
 
     adj.resize(n + 1, vector<pii>());
-
+    calculated.resize(n + 1, false);
     for(int i = 0;i < m;i++){
         int x, y, k;
         cin >> x >> y >> k;
